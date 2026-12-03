@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+  # Hooks are installed explicitly with `pnpm exec lefthook install` (see README.md).
+  lefthook: false
+minimumReleaseAgeExclude:
+  - cf@1.0.0-rc.4

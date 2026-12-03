@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["*.ts", "e2e", "test/unit", ".cloudflare/types/index.d.ts"],
+  "compilerOptions": { "types": ["node"] }
+}

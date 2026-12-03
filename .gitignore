@@ -1,0 +1,17 @@
+node_modules
+dist/
+.cloudflare/
+.wrangler/
+.tanstack/
+.dev.vars*
+.env*
+*.log
+.DS_Store
+test-results/
+playwright-report/
+junit.xml
+e2e-results.xml
+preview.json
+preview.env
+.pnpm-store/
+.secrets/

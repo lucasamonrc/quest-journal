@@ -1,0 +1,215 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "react-perf",
+    "jsx-a11y",
+    "import",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-console": [
+      "warn",
+      {
+        "allow": ["info", "warn", "error"]
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "import/no-cycle": [
+      "error",
+      {
+        "ignoreTypes": true
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": "error"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true
+  },
+  "ignorePatterns": [
+    ".cloudflare/**",
+    "ci/.cloudflare/**",
+    "ci/migrations/**",
+    "ci/src/routeTree.gen.ts",
+    "dist/**",
+    "migrations/**",
+    "src/routeTree.gen.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["ci/src/api/routes/**", "src/api/routes/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/services/**", "**/data/**"],
+                "message": "Routes only define the contract and wire controllers."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ci/src/api/controllers/**", "src/api/controllers/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/data/**"],
+                "message": "Controllers call services, never data access."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ci/src/jobs/**",
+        "ci/src/services/**",
+        "src/jobs/**",
+        "src/services/**",
+        "ci/src/workflows/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/api/**", "hono", "hono/*", "@hono/*"],
+                "message": "Services are HTTP-agnostic."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ci/src/data/**", "src/data/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/api/**", "**/services/**", "hono", "hono/*", "@hono/*"],
+                "message": "Data access depends on nothing above it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ci/src/domain/**", "src/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/api/**",
+                  "**/services/**",
+                  "**/data/**",
+                  "hono",
+                  "hono/*",
+                  "@hono/*",
+                  "react",
+                  "drizzle-orm",
+                  "drizzle-orm/*"
+                ],
+                "message": "Domain is pure logic."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ci/src/ui/**", "ci/src/routes/**", "src/ui/**", "src/routes/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/services/**",
+                  "**/data/**",
+                  "**/workflows/**",
+                  "hono",
+                  "hono/*",
+                  "drizzle-orm",
+                  "drizzle-orm/*"
+                ],
+                "message": "The UI talks to the API over HTTP, through ui/api."
+              },
+              {
+                "group": ["**/api/schemas"],
+                "allowTypeImports": true,
+                "message": "Only types may come from the API schemas."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "ci/src/ui/components/**",
+        "ci/src/routes/**",
+        "src/ui/components/**",
+        "src/routes/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/ui/api/**",
+                  "../api/*",
+                  "**/services/**",
+                  "**/data/**",
+                  "**/workflows/**",
+                  "hono",
+                  "hono/*",
+                  "drizzle-orm",
+                  "drizzle-orm/*"
+                ],
+                "message": "Routes and components use ui/logic; logic calls the API client."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ci/src/ui/**", "ci/src/routes/**", "src/ui/**", "src/routes/**"],
+      "rules": {
+        "react-perf/jsx-no-new-function-as-prop": "off",
+        "react-perf/jsx-no-new-object-as-prop": "off",
+        "react-perf/jsx-no-new-array-as-prop": "off",
+        "react-perf/jsx-no-jsx-as-prop": "off"
+      }
+    }
+  ]
+}

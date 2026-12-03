@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["integration", "../src", "../.cloudflare/types/index.d.ts"],
+  "compilerOptions": { "types": ["@cloudflare/vitest-plugin/types"] }
+}

@@ -244,13 +244,13 @@ and the UI runs routes → components → logic → API client. See
 
 ## 10. Decisions log
 
-| #   | Question               | Decision                                                                                                                                                             |
-| --- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Time zone for "Sunday" | **UTC.**                                                                                                                                                             |
-| 2   | What is an entity      | **The page only.** To-dos and notes are page content. Notes reset each week.                                                                                         |
-| 3   | Carry-over             | **Move** for the user (one live copy, `carry_count`). The original stays on the old page as `moved`.                                                                 |
-| 4   | Hostname               | **`workers.dev` behind Access** for now. A Workers custom domain on a zone you own is an option at no cost.                                                          |
-| 5   | Side-effect-free GET   | `GET /pages/current` → 303. Creation happens through an idempotent `PUT`.                                                                                            |
-| 6   | Component library      | **Dropped Kumo.** Tailwind v4 + native elements.                                                                                                                     |
-| 7   | Auth                   | **Access only.** One user, so no JWT verification or identity mapping in the Worker. Deployed Workers act as a single `OWNER`.                                       |
-| 8   | CI                     | **GitHub Actions.** Every push and PR runs `pnpm check` and the Playwright smoke tests. Pushes to main migrate D1 and deploy, gated by the `production` environment. |
+| #   | Question               | Decision                                                                                                                                                          |
+| --- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Time zone for "Sunday" | **UTC.**                                                                                                                                                          |
+| 2   | What is an entity      | **The page only.** To-dos and notes are page content. Notes reset each week.                                                                                      |
+| 3   | Carry-over             | **Move** for the user (one live copy, `carry_count`). The original stays on the old page as `moved`.                                                              |
+| 4   | Hostname               | **`workers.dev` behind Access** for now. A Workers custom domain on a zone you own is an option at no cost.                                                       |
+| 5   | Side-effect-free GET   | `GET /pages/current` → 303. Creation happens through an idempotent `PUT`.                                                                                         |
+| 6   | Component library      | **Dropped Kumo.** Tailwind v4 + native elements.                                                                                                                  |
+| 7   | Auth                   | **Access only.** One user, so no JWT verification or identity mapping in the Worker. Deployed Workers act as a single `OWNER`.                                    |
+| 8   | CI                     | **Workers Builds only, no separate CI.** Builds runs `pnpm check` on every push; main deploys to production, other branches to previews. Playwright runs locally. |

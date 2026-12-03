@@ -1,4 +1,4 @@
-# Fast local guardrails on staged files. CI re-checks everything (check-only, never auto-commits).
+# Fast local guardrails on staged files. Workers Builds re-runs `pnpm check` on push.
 # One-time setup per clone: pnpm exec lefthook install
 pre-commit:
   jobs:

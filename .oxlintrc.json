@@ -36,18 +36,10 @@
     "builtin": true,
     "browser": true
   },
-  "ignorePatterns": [
-    ".cloudflare/**",
-    "ci/.cloudflare/**",
-    "ci/migrations/**",
-    "ci/src/routeTree.gen.ts",
-    "dist/**",
-    "migrations/**",
-    "src/routeTree.gen.ts"
-  ],
+  "ignorePatterns": [".cloudflare/**", "dist/**", "migrations/**", "src/routeTree.gen.ts"],
   "overrides": [
     {
-      "files": ["ci/src/api/routes/**", "src/api/routes/**"],
+      "files": ["src/api/routes/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -63,7 +55,7 @@
       }
     },
     {
-      "files": ["ci/src/api/controllers/**", "src/api/controllers/**"],
+      "files": ["src/api/controllers/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -79,13 +71,7 @@
       }
     },
     {
-      "files": [
-        "ci/src/jobs/**",
-        "ci/src/services/**",
-        "src/jobs/**",
-        "src/services/**",
-        "ci/src/workflows/**"
-      ],
+      "files": ["src/jobs/**", "src/services/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -101,7 +87,7 @@
       }
     },
     {
-      "files": ["ci/src/data/**", "src/data/**"],
+      "files": ["src/data/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -117,7 +103,7 @@
       }
     },
     {
-      "files": ["ci/src/domain/**", "src/domain/**"],
+      "files": ["src/domain/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -143,7 +129,7 @@
       }
     },
     {
-      "files": ["ci/src/ui/**", "ci/src/routes/**", "src/ui/**", "src/routes/**"],
+      "files": ["src/ui/**", "src/routes/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -172,12 +158,7 @@
       }
     },
     {
-      "files": [
-        "ci/src/ui/components/**",
-        "ci/src/routes/**",
-        "src/ui/components/**",
-        "src/routes/**"
-      ],
+      "files": ["src/ui/components/**", "src/routes/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -203,7 +184,7 @@
       }
     },
     {
-      "files": ["ci/src/ui/**", "ci/src/routes/**", "src/ui/**", "src/routes/**"],
+      "files": ["src/ui/**", "src/routes/**"],
       "rules": {
         "react-perf/jsx-no-new-function-as-prop": "off",
         "react-perf/jsx-no-new-object-as-prop": "off",

@@ -1,8 +1,8 @@
 # Cloudflare and the `cf` CLI
 
 - **Account:** not checked in. Locally, `cf auth login` (or set `CLOUDFLARE_ACCOUNT_ID`).
-  In CI, the `CLOUDFLARE_ACCOUNT_ID` variable and `CLOUDFLARE_API_TOKEN` secret
-  ([ci.md](ci.md)). Check `cf auth whoami` before running anything remote.
+  Workers Builds runs inside the account it's connected to ([ci.md](ci.md)). Check
+  `cf auth whoami` before running anything remote.
 - **Finding commands:** use `cf cli search "<task>"` for commands and
   `cf docs search "<question>"` for docs, rather than chaining `--help`. Keep those
   queries free of names, IDs, and domains.
@@ -12,7 +12,7 @@
   database has a fixed placeholder ID (`LOCAL_DB_ID` in
   [cloudflare.config.ts](../cloudflare.config.ts)) that never reaches Cloudflare.
 - **Production:** `cf deploy` deploys straight to production. Releases normally go through
-  CI on pushes to main.
+  Workers Builds on pushes to main.
 - **Previews:** `pnpm preview` (`cf previews deploy`) uploads a preview that binds the
   `quest-journal-preview` D1 and has no cron. Run `pnpm db:migrate:preview` first. Only
   production can reach production data.

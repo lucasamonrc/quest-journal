@@ -2,7 +2,8 @@ import { bindings, defineConfig, triggers } from "cf/config";
 import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
 
 // The account comes from CLOUDFLARE_ACCOUNT_ID (or `cf auth login`). Deployed databases are
-// bound by name and provisioned on first deploy, so nothing account-specific is checked in.
+// bound by name and provisioned on first deploy. The production hostname below is the one
+// account-specific value checked in.
 const databases = {
   production: { name: "quest-journal" },
   // Previews (`cf previews deploy`) must never touch production data.
@@ -22,6 +23,9 @@ export default defineConfig(({ isPreview, mode }) => ({
     compatibilityDate: "2026-11-23",
     observability: { enabled: true },
     workersDev: true,
+    // Production only. Previews stay on workers.dev and must not take this hostname.
+    // Cloudflare Access has to cover this domain and the workers.dev URLs (docs/cloudflare.md).
+    domains: isPreview ? [] : ["quest.lucasacastro.com"],
     env: {
       DB: bindings.d1(
         isPreview

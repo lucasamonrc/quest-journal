@@ -23,10 +23,10 @@ pnpm dev
 
 ## Deploy
 
-Cloudflare Workers Builds is connected to this repo: pushes to `main` deploy to production, and
-other branches get previews. There's no separate CI, so run `pnpm check` and `pnpm test:e2e`
-before pushing. Put Cloudflare Access in front of the Worker first. See [docs/ci.md](docs/ci.md)
-and [docs/cloudflare.md](docs/cloudflare.md).
+Production is `quest.lucasacastro.com`. Cloudflare Workers Builds is connected to this repo:
+pushes to `main` deploy to production, and other branches get previews. There's no separate CI,
+so run `pnpm check` and `pnpm test:e2e` before pushing. Put Cloudflare Access in front of the
+Worker first. See [docs/ci.md](docs/ci.md) and [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Docs
 

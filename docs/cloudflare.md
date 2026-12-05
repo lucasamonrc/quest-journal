@@ -27,8 +27,10 @@ The Worker doesn't check auth itself. Deployed Workers act as the `OWNER` bindin
 Cloudflare Access decides who gets in. **Without Access, anyone with the URL is the owner.**
 
 1. Zero Trust → Access → Applications → add a **self-hosted** app named "Quest Journal" for
+   the production hostname in `cloudflare.config.ts` (`quest.lucasacastro.com`), plus
    `quest-journal.<your-subdomain>.workers.dev` and `*-quest-journal.<your-subdomain>.workers.dev`
-   (previews and version URLs).
+   (previews and version URLs). `workersDev` stays on, so the workers.dev URLs must be covered
+   too or they bypass Access.
 2. Add an **Allow** policy for your email only.
 3. For scripts and agents, either sign in with `cloudflared access login <url>` and send the
    `cf-access-token` header, or create a service token and add a **Service Auth** policy for
